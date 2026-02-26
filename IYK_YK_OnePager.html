@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IYK.YK — The Fourth Estate, Decentralized</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0D0D0F;
+    --paper: #F4F1EA;
+    --gold: #C8A84B;
+    --gold-light: #E8D48E;
+    --muted: #6B6860;
+    --rule: #2A2820;
+    --accent-bg: #141410;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 60px 80px;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .masthead-left {}
+
+  .overline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--paper);
+    letter-spacing: -2px;
+  }
+
+  .tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  .masthead-right {
+    text-align: right;
+  }
+
+  .stamp {
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    display: inline-block;
+  }
+
+  .stamp-top {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .stamp-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.1;
+  }
+
+  .stamp-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  /* ── LEDE BLOCK ── */
+  .lede-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #2A2820;
+  }
+
+  .lede-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--paper);
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .lede-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #C8C5BC;
+    font-weight: 300;
+  }
+
+  .lede-pull {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--gold-light);
+    font-style: italic;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  /* ── THREE PILLARS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #2A2820;
+    margin-bottom: 48px;
+    border: 1px solid #2A2820;
+  }
+
+  .pillar {
+    background: var(--accent-bg);
+    padding: 24px 22px;
+  }
+
+  .pillar-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2A2820;
+  }
+
+  .pillar-text {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #A09D94;
+    font-weight: 300;
+  }
+
+  /* ── TREASURY ── */
+  .treasury-block {
+    background: #0A0A08;
+    border: 1px solid #2A2820;
+    border-left: 3px solid var(--gold);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .treasury-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #C8C5BC;
+    font-weight: 300;
+  }
+
+  .flywheel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .flywheel-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--paper);
+  }
+
+  .flywheel-step::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .flywheel-step:first-child::before {
+    content: '○';
+    color: var(--gold);
+  }
+
+  /* ── Q1 ── */
+  .q1-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+  }
+
+  .q1-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .q1-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.3;
+  }
+
+  .q1-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #1E1E18;
+    border: 1px solid #1E1E18;
+    margin-bottom: 48px;
+  }
+
+  .team-card {
+    background: #0F0F0C;
+    padding: 22px 24px;
+  }
+
+  .team-card.full-width {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .team-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .team-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .team-tasks li {
+    font-size: 12px;
+    color: #A09D94;
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .team-tasks li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  .milestone-bar {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .milestone-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .milestone-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ── WHO WE ARE LOOKING FOR ── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #2A2820;
+    border: 1px solid #2A2820;
+    margin-bottom: 48px;
+  }
+
+  .people-col {
+    background: var(--accent-bg);
+    padding: 26px 24px;
+  }
+
+  .people-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #2A2820;
+  }
+
+  .people-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .people-list li {
+    font-size: 12.5px;
+    color: #B0ADA4;
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .people-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid #2A2820;
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+
+  .footer-left {}
+
+  .footer-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+
+  .footer-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer-comp {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .gold { color: var(--gold); }
+
+  @media print {
+    body { background: white; color: #0D0D0F; }
+    .page { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="overline">Decentralized Journalism Protocol · Est. 2026</div>
+      <div class="logo">IYK.YK</div>
+      <div class="tagline">If You Know, You Know. &nbsp;·&nbsp; The Fourth Estate, Decentralized.</div>
+    </div>
+    <div class="masthead-right">
+      <div class="stamp">
+        <div class="stamp-top">Founding Meeting</div>
+        <div class="stamp-price" style="font-size:20px;line-height:1.2;">March 3<br>2026</div>
+        <div class="stamp-sub">9AM MT · 11AM ET · 8AM PT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEDE -->
+  <div class="lede-block">
+    <div class="section-label" style="grid-column:1/-1">The Long Vision</div>
+    <h2 class="lede-headline">Journalism is not broken because people stopped caring.<br>It is broken because journalists were never in charge.</h2>
+    <div class="lede-text">
+      Newsrooms are closing. Journalists are underpaid, laid off, or pressured into chasing clicks to survive. The stories that matter most — the investigations, the accountability reporting, the inconvenient truths — are the ones least likely to get funded. Not because audiences don't want them, but because the people paying for media have always been advertisers, not readers.<br><br>
+      IYK.YK is a new model. A community-governed institution where journalists get paid directly for the work the public actually needs. Where reporters and contributors have a real stake in the platform they're building. Where the archive of what gets published belongs to no single owner and can never be taken down.
+    </div>
+    <div class="lede-pull">
+      "What if the journalists owned the institution — and the community funded it directly?"
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section-label">How IYK.YK Works</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-title">Ownership</div>
+      <div class="pillar-text">Members govern the institution. Those who contribute most earn more say in how funds are directed. Your track record as a contributor — whether you deliver, collaborate, and show up — is recorded permanently and belongs to you. Governance decentralizes by design.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">Getting Paid</div>
+      <div class="pillar-text">New contributors earn membership by winning open competitions. Existing members earn rewards for every piece they publish. The institution is funded through community investment — and runs on yield only, so the founding capital is never depleted. The treasury belongs to the community, permanently.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-title">The Archive</div>
+      <div class="pillar-text">Every story, question, and submission is archived permanently — organized, searchable, and owned by no single platform. AI helps synthesize what the community is asking and what the journalism is answering. The record of this institution cannot be deleted, bought, or buried.</div>
+    </div>
+  </div>
+
+  <!-- TREASURY -->
+  <div class="treasury-block">
+    <div>
+      <div class="section-label">Sustainability Model</div>
+      <p class="treasury-text">
+        IYK.YK runs on an endowment model. Auction proceeds and patron stakes flow into an Octant vault. <span class="gold">Only yield is deployed — the principal is preserved permanently.</span> External patrons stake directly into the IYK.YK vault, growing the yield base independently of auction cadence. The more compelling the journalism, the more people stake.
+      </p>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:14px">How It Sustains Itself</div>
+      <div class="flywheel">
+        <div class="flywheel-step">Community investment seeds the fund</div>
+        <div class="flywheel-step">Supporters stake, the fund grows</div>
+        <div class="flywheel-step">Returns fund journalist competitions</div>
+        <div class="flywheel-step">Great journalism attracts more supporters</div>
+        <div class="flywheel-step">The institution sustains itself — permanently</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="section-label">The Goal — By May 31, 2026</div>
+
+  <div style="background:#0A0A08;border:1px solid #2A2820;border-left:4px solid var(--gold);padding:28px 32px;margin-bottom:32px;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Primary Outcome · May 31, 2026</div>
+    <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--paper);line-height:1.25;margin-bottom:10px;">The first IYK.YK writing competition is live and accepting submissions.</div>
+    <div style="font-size:13px;color:#A09D94;font-weight:300;line-height:1.7;">blank.space is deployed. The Farcaster channel has an audience. The bounty is funded. Journalists are submitting. Submissions are flowing into Nouns Builder. Every team has done its part to make this single moment happen.</div>
+  </div>
+
+  <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Four Teams. One Deadline.</div>
+
+  <div class="teams-grid">
+    <div class="team-card">
+      <div class="team-name">Build, Tokenomics & Partnerships</div>
+      <ul class="team-tasks">
+        <li>Deploy and configure blank.space for IYK.YK</li>
+        <li>Launch Nouns-style auction and seed the Octant vault</li>
+        <li>Design ERC-20 and soulbound token frameworks</li>
+        <li>Generate founding partnerships and investor conversations</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="team-name">Social Media, Branding & Community</div>
+      <ul class="team-tasks">
+        <li>Build and grow the IYK.YK Farcaster channel</li>
+        <li>Develop visual identity, tone, and content rhythm</li>
+        <li>Drive awareness of the competition among journalist communities</li>
+        <li>SEO strategy and long-term discoverability</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="team-name">Post Production & Content</div>
+      <ul class="team-tasks">
+        <li>Build the editorial workflow for receiving submissions</li>
+        <li>Produce content that demonstrates what IYK.YK journalism looks like</li>
+        <li>Develop documentary materials in parallel for Q3 distribution</li>
+      </ul>
+    </div>
+    <div class="team-card">
+      <div class="team-name">Competition</div>
+      <ul class="team-tasks">
+        <li>Design the competition structure, prompt, and judging criteria</li>
+        <li>Define bounty size and funding source</li>
+        <li>Build the submission pipeline into Nouns Builder</li>
+        <li>Onboard the first wave of contributing journalists</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <span class="milestone-label">May 31, 2025</span>
+    <span class="milestone-text">Competition is live · Bounties are funded · Journalists are submitting · The protocol is proving itself</span>
+  </div>
+
+  <!-- MEASURABLE OUTCOMES -->
+  <div class="section-label">What Success Looks Like — By December 31, 2026, 2026</div>
+  <div style="margin-bottom:24px">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--paper);line-height:1.3;margin-bottom:6px;">One year from now, this is provably true.</div>
+    <div style="font-size:13px;color:var(--muted);font-weight:300;line-height:1.6;">Every outcome below is measurable onchain, on screen, or in print.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2A2820;border:1px solid #2A2820;margin-bottom:48px;">
+    <div style="background:#0A0A08;padding:22px 24px;border-bottom:1px solid #1E1E18;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Community · By May 31, 2026</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:8px;">blank.space is live.<br>The first competition is open.</div>
+      <div style="font-size:12px;color:#A09D94;font-weight:300;line-height:1.65;">Writing competition is published, bounties are funded, and the first submissions are flowing into Nouns Builder. Governance NFT auctions are running continuously.</div>
+    </div>
+    <div style="background:#0A0A08;padding:22px 24px;border-bottom:1px solid #1E1E18;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Contributors · By August 31, 2026</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:8px;">Journalists are earning.<br>Tokenomics are community-designed.</div>
+      <div style="font-size:12px;color:#A09D94;font-weight:300;line-height:1.65;">A measurable cohort of journalists has submitted to IYK.YK competitions and earned ERC-20 rewards. The community has participated in defining the token structure.</div>
+    </div>
+    <div style="background:#0A0A08;padding:22px 24px;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Publication · By September 30, 2026</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:8px;">The documentary is distributed.<br>Print is published.</div>
+      <div style="font-size:12px;color:#A09D94;font-weight:300;line-height:1.65;">The film and published works are live across video and print channels. IYK.YK has demonstrated it can produce and distribute journalism at scale.</div>
+    </div>
+    <div style="background:#0F0F0A;padding:22px 24px;border-left:3px solid var(--gold);">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Institution · By December 31, 2026</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:8px;">The protocol is self-sustaining.<br>The DAO governs itself.</div>
+      <div style="font-size:12px;color:#A09D94;font-weight:300;line-height:1.65;">The Octant vault is generating yield that funds operations without external dependency. NFT governance is actively decentralized. IYK.YK exists as a functioning proof of concept for community-governed journalism.</div>
+    </div>
+  </div>
+
+  <!-- WHO WE'RE LOOKING FOR -->
+  <div class="section-label">Who We Are Looking For</div>
+  <div style="margin-bottom:20px">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--paper);line-height:1.3;margin-bottom:6px;">This is not a job. It is a founding.</div>
+    <div style="font-size:13px;color:var(--muted);font-weight:300;line-height:1.6;">The people who join now are not employees. They are founding contributors — with a real stake in what gets built and permanent recognition for the role they played.</div>
+  </div>
+  <div class="people-grid">
+    <div class="people-col">
+      <div class="people-title">You belong here if you are…</div>
+      <ul class="people-list">
+        <li>A journalist who is tired of writing for algorithms and wants to write for people</li>
+        <li>Someone who believes accountability journalism is worth fighting for</li>
+        <li>A filmmaker, researcher, editor, or producer who wants their work to matter beyond the next news cycle</li>
+        <li>Frustrated by who controls the media and willing to help build an alternative</li>
+        <li>Someone who does what they say they will — reputation is everything here</li>
+      </ul>
+    </div>
+    <div class="people-col">
+      <div class="people-title">We are specifically seeking…</div>
+      <ul class="people-list">
+        <li>Journalists and writers ready to compete for and lead the first published bounty</li>
+        <li>Editors and producers with documentary, investigative, or long-form experience</li>
+        <li>Community builders and social media strategists who know how to grow an audience</li>
+        <li>Developers who want to build infrastructure for public interest media</li>
+        <li>Finance and strategy minds who understand sustainable institution-building</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FIRST MEETING -->
+  <div style="border:1px solid var(--gold);padding:28px 32px;margin-bottom:48px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;">
+    <div style="text-align:center;">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">First Assembly</div>
+      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--paper);line-height:1;">3</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--paper);">March 2026</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">Tuesday</div>
+    </div>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:10px;">The founding team meets for the first time.</div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--paper);"><span style="color:var(--gold);">MT</span> &nbsp;9:00 AM</div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--paper);"><span style="color:var(--gold);">ET</span> &nbsp;11:00 AM</div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--paper);"><span style="color:var(--gold);">PT</span> &nbsp;8:00 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOIN US CTA -->
+  <div style="background:var(--gold);padding:48px;margin:48px 0 0;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--ink);opacity:0.6;margin-bottom:12px;">An Invitation</div>
+    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--ink);line-height:1.15;margin-bottom:16px;">You are not being asked to invest.<br>You are being invited to found.</div>
+    <div style="font-size:13.5px;color:var(--ink);opacity:0.8;font-weight:300;line-height:1.75;max-width:600px;margin-bottom:28px;">On March 3rd, a small group of journalists, builders, and media people will sit down together and decide whether to build something that has never existed before — an institution for journalism that is owned and governed by the people who create and consume it. No one is being sold anything. No one is being hired. This is an invitation to show up, hear the vision, and choose whether you want to help found it.</div>
+    <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--ink);">Tuesday, March 3, 2026</div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink);opacity:0.65;margin-top:4px;">9:00 AM MT &nbsp;·&nbsp; 11:00 AM ET &nbsp;·&nbsp; 8:00 AM PT</div>
+      </div>
+      <a href="https://luma.com/dmw1m7lu" target="_blank" style="text-decoration:none;">
+        <div style="background:var(--ink);padding:14px 32px;display:inline-block;cursor:pointer;">
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold);letter-spacing:0.02em;">RSVP — Join Us.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div style="margin-top:56px;border-top:1px solid #2A2820;padding-top:40px;">
+    <div class="section-label" style="margin-bottom:20px;">Glossary — For Those New to This Territory</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1E1E18;border:1px solid #1E1E18;">
+
+      <div style="background:#0A0A08;padding:20px 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">DAO</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">Decentralized Autonomous Organization. A community that governs itself through transparent rules written into code, rather than through a CEO or board. Decisions are made collectively by members, and the rules cannot be changed by any single person.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">NFT (Membership Token)</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A Non-Fungible Token. In IYK.YK, NFTs are not digital art — they are membership credentials. Winning a competition earns you one. Holding one gives you a vote in how the institution is governed and how its funds are allocated.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">ERC-20 (Contributor Token)</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A type of digital token earned by contributing — writing, editing, producing. Think of it as the currency of the platform. It is how active contributors get paid for their work and earn a say in operational decisions.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Soulbound Token (Reputation)</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A permanent, non-transferable record of your contributions — it cannot be bought, sold, or faked. It answers the question: do you deliver what you promise? Have you collaborated well? Your reputation here belongs to you and travels with you.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Nouns / blank.space</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">Nouns is a model for community governance where new membership tokens are auctioned continuously, funding a shared treasury. blank.space is a platform built on this model, designed specifically for community-governed organizations. It is where IYK.YK lives.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Octant Vault</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A funding mechanism where community investment is pooled and staked to generate yield — similar to how an endowment works. IYK.YK deploys only the returns, never the principal. The founding investment is preserved permanently and governed by the community.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Farcaster</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A decentralized social network — like Twitter, but no single company owns it. IYK.YK uses Farcaster as its public-facing channel, where journalists, contributors, and the community discover and engage with the platform.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Knowledge Graph / Bonfires</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A structured, interconnected archive of everything the institution produces and asks — stories, questions, sources, and context — organized so that relationships between ideas are visible and searchable. Bonfires is the tool IYK.YK uses to build and maintain this archive onchain.</div>
+      </div>
+
+      <div style="background:#0A0A08;padding:20px 22px;border-top:1px solid #1E1E18;grid-column:1/-1;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">Bounty / Journalism Competition</div>
+        <div style="font-size:12px;color:#A09D94;line-height:1.65;font-weight:300;">A funded prompt — a question or story the community wants answered. Anyone can submit journalism in response. The best submissions win membership and compensation. Bounties are how IYK.YK commissions journalism without a traditional editorial hierarchy deciding what gets covered.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer" style="margin-top:32px;">
+    <div class="footer-left">
+      <div class="footer-main">IYK.YK — The Fourth Estate, Decentralized.</div>
+      <div class="footer-sub">Governance · Incentives · Knowledge · Community</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-comp">Built on Farcaster · blank.space · Octant<br><span class="gold">IYK.YK</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
